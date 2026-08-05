@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapeamento de Racks</title>
+  
+  <style>
+    @charset "UTF-8";
+    
+    body { 
+      background-color: rgb(253, 253, 253);
+      color: rgb(5, 5, 5);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: rgb(5, 5, 5);
+    }
+
+    .menu { 
+      font-size: 25px;
+      color: rgb(5, 5, 5);
+      margin-bottom: 5px;   
+      height: 23px;   
+      width: 100px; 
+      cursor: pointer;
+      outline: none;                                                 
+    }
+    
+    .menu:hover { 
+      color: rgb(240, 97, 1);
+      background-color: rgba(255, 68, 0, 0.205);
+    }
+
+    .painel {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+     
+    .conteúdo {
+      order: 2; 
+      gap: 20px;
+      flex: 5;  
+      border: 6px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      font-size: small;
+    }
+     
+    .lateral {
+      order: 1;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 30px;
+      background-color: #f7b98f80;
+      padding: 10px;
+      border-radius: 9px;
+    }
+
+    .grade {
+      border: 3px solid black;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      transition: 0.3s;
+      height: 40px;
+      width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+     
+    .grade:hover {
+      background-color: #f06101;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .grade h3 {
+      margin: 0;
+      font-size: 14px;
+    }
+     
+    .balao-flutuante {
+      position: absolute;
+      background-color: #fcfcfd;
+      color: rgb(5, 5, 5);
+      border: 2px solid #f06101;
+      border-radius: 8px;
+      padding: 15px;
+      width: 220px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+     
+    .balao-flutuante.hidden {
+      display: none;
+    }
+     
+    .balao-flutuante h4 {
+      margin: 0 0 10px 0;
+      color: #f06101;
+      border-bottom: 1px solid #444;
+      padding-bottom: 4px;
+    }
+     
+    .balao-flutuante p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+     
+    .fechar-btn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #aaa;
+      font-size: 18px;
+    }
+    
+    .fechar-btn:hover {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+ 
+  <h1>Mapeamento de Racks</h1>
+ 
+  <div class="painel">
+    <div class="lateral">
+      <h2 class="menu" onclick="filtrar('Todos')">Todos</h2>
+      <h2 class="menu" onclick="filtrar('Externo')">Externo</h2>
+      <h2 class="menu" onclick="filtrar('1º Andar')">1º Andar</h2>
+      <h2 class="menu" onclick="filtrar('2º Andar')">2º Andar</h2>
+      <h2 class="menu" onclick="filtrar('3º Andar')">3º Andar</h2>
+    </div>
+ 
+    <div class="conteúdo">
+      <div class="grade andar-1" onclick="mostrarInfoAoLado(this, 'AT 01', '1º Andar (Same)', 'Atende: Same, Farmácia ambulatorial')">
+          <h3>AT 01</h3>
+      </div>
+      <div class="grade andar-1" onclick="mostrarInfoAoLado(this, 'AT 02', '1º Andar (Amb. Dermato)', 'Atende: Amb. dermato, parte da infecto, 1/2 farmácia, portaria 1')">
+          <h3>AT 02</h3>
+      </div>
+      <div class="grade andar-1" onclick="mostrarInfoAoLado(this, 'AT 03', '1º Andar (Amb. Infecto)', 'Atende: Ambulatório Infecto')">
+          <h3>AT 03</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 04', '2º Andar (Área de descanso)', 'Atende: EMTN, CME, 1/2 setor de descanso')">
+          <h3>AT 04</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 05', '2º Andar (Raio x)', 'Atende: Raio x')">
+          <h3>AT 05</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 06', '2º Andar (NEP)', 'Atende: Nep, Auditório, 1/2 setor de descanso')">
+          <h3>AT 06</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 07', '2º Andar (Antiga cood. Lab)', 'Atende: antiga cood. lab, laboratório')">
+          <h3>AT 07</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 08', '2º Andar (Disp 1)', 'Atende: Disp 1, SND, Farmácia')">
+          <h3>AT 08</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 09', '2º Andar (MMH)', 'Atende: MMH')">
+          <h3>AT 09</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 10', '2º Andar (Informática)', 'Atende: Informática')">
+          <h3>AT 10</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'AT 11', '2º Andar (Patrimônio)', 'Atende: Patrimônio')">
+          <h3>AT 11</h3>
+      </div>
+      <div class="grade andar-3" onclick="mostrarInfoAoLado(this, 'AT 12', '3º Andar (Ala A)', 'Atende: Ala A')">
+          <h3>AT 12</h3>
+      </div>
+      <div class="grade andar-3" onclick="mostrarInfoAoLado(this, 'AT 13', '3º Andar (CTI)', 'Atende: CTI')">
+          <h3>AT 13</h3>
+      </div>
+      <div class="grade andar-3" onclick="mostrarInfoAoLado(this, 'AT 14', '3º Andar (Rampa)', 'Atende: Portaria 3, Salas Médicos, NIR, Disp 2')">
+          <h3>AT 14</h3>
+      </div>
+      <div class="grade andar-3" onclick="mostrarInfoAoLado(this, 'AT 15', '3º Andar (Ala C)', 'Atende: Ala C')">
+          <h3>AT 15</h3>
+      </div>
+      <div class="grade andar-externo" onclick="mostrarInfoAoLado(this, 'AT 16', 'Externo', 'Sapataria')">
+          <h3>AT 16</h3>
+      </div>
+      <div class="grade andar-externo" onclick="mostrarInfoAoLado(this, 'AT 17', 'Externo', 'Creche')">
+          <h3>AT 17</h3>
+      </div>
+      <div class="grade andar-externo" onclick="mostrarInfoAoLado(this, 'AT 18', 'Externo', 'Diretoria')">
+          <h3>AT 18</h3>
+      </div>
+      <div class="grade andar-externo" onclick="mostrarInfoAoLado(this, 'AT 19', 'Externo', 'Portaria 1')">
+          <h3>AT 19</h3>
+      </div>
+      <div class="grade andar-3" onclick="mostrarInfoAoLado(this, 'AT 20', 'Externo', 'Atende: Ala B, CTI')">
+          <h3>AT 20</h3>
+      </div>
+      <div class="grade andar-externo" onclick="mostrarInfoAoLado(this, 'Switch Formigueiro', 'Externo', 'Atende: Portaria 1')">
+          <h3>Switch Formigueiro</h3>
+      </div>
+      <div class="grade andar-2" onclick="mostrarInfoAoLado(this, 'Rack 00', '2º Andar (Gerador)', 'Atende: Manutenção, almoxarifado, hotelaria')">
+          <h3>Rack 00</h3>
+      </div>
+      <div class="grade andar-3" onclick="mostrarInfoAoLado(this, 'Rack 01', '3º Andar (Ala D)', 'Atende: Ala D')">
+          <h3>Rack 01</h3>
+      </div>
+    </div>
+  </div>
+ 
+  <div id="balao-info" class="balao-flutuante hidden">
+      <span class="fechar-btn" onclick="fecharBalao()">&times;</span>
+      <h4 id="balao-titulo">AT 01</h4>
+      <p><strong>Local:</strong> <span id="balao-andar">--</span></p>
+      <p><strong>Atende:</strong> <span id="balao-atende">--</span></p>
+  </div>
+ 
+  <script>
+    function mostrarInfoAoLado(elemento, nome, andar, atende) {
+        const balao = document.getElementById('balao-info');
+        
+        document.getElementById('balao-titulo').innerText = nome;
+        document.getElementById('balao-andar').innerText = andar;
+        document.getElementById('balao-atende').innerText = atende;
+       
+        const rect = elemento.getBoundingClientRect();
+     
+        balao.style.top = (rect.top + window.scrollY) + 'px';
+        balao.style.left = (rect.right + window.scrollX + 15) + 'px';
+     
+        balao.classList.remove('hidden');
+    }
+      
+    function fecharBalao() {
+        document.getElementById('balao-info').classList.add('hidden');
+    }
+      
+    function filtrar(categoria) {
+        fecharBalao(); 
+        const todosOsATs = document.querySelectorAll('.grade');
+     
+        todosOsATs.forEach(at => {
+            if (categoria === 'Todos') {
+                at.style.display = 'flex';
+            } else if (categoria === '1º Andar' && at.classList.contains('andar-1')) {
+                at.style.display = 'flex';
+            } else if (categoria === '2º Andar' && at.classList.contains('andar-2')) {
+                at.style.display = 'flex';
+            } else if (categoria === '3º Andar' && at.classList.contains('andar-3')) {
+                at.style.display = 'flex';
+            } else if (categoria === 'Externo' && at.classList.contains('andar-externo')) {
+                at.style.display = 'flex';
+            } else {
+                at.style.display = 'none';
+            }
+        });
+    }
+  </script>
+ 
+</body>
+</html>
